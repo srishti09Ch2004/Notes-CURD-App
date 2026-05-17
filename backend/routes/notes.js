@@ -1,17 +1,3 @@
-// router.post("/", async (req, res) => {
-//     console.log("DATA RECEIVED:", req.body);
-
-//     const note = new Note(req.body);
-//     const saved = await note.save();
-
-//     res.json(saved);
-// });
-
-
-
-
-
-
 const express = require("express");
 const router = express.Router();
 const Note = require("../models/Note");

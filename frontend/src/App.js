@@ -1,285 +1,3 @@
-// import { useEffect, useState } from "react";
-// import axios from "axios";
-
-// function App() {
-
-//   const [notes, setNotes] = useState([]);
-//   const [title, setTitle] = useState("");
-//   const [content, setContent] = useState("");
-
-//   const API = "http://localhost:5000/notes";
-
-//   const fetchNotes = async () => {
-//     const res = await axios.get(API);
-//     setNotes(res.data);
-//   };
-
-//   useEffect(() => {
-//     fetchNotes();
-//   }, []);
-
-//   const addNote = async () => {
-//     await axios.post(API, { title, content });
-
-//     setTitle("");
-//     setContent("");
-
-//     fetchNotes();
-//   };
-
-//   const deleteNote = async (id) => {
-//     await axios.delete(`${API}/${id}`);
-//     fetchNotes();
-//   };
-
-//   return (
-//     <div style={{ padding: "20px" }}>
-//       <h1>Notes App</h1>
-
-//       <input
-//         placeholder="Title"
-//         value={title}
-//         onChange={(e) => setTitle(e.target.value)}
-//       />
-
-//       <br /><br />
-
-//       <textarea
-//         placeholder="Content"
-//         value={content}
-//         onChange={(e) => setContent(e.target.value)}
-//       />
-
-//       <br /><br />
-
-//       <button onClick={addNote}>
-//         Add Note
-//       </button>
-
-//       <hr />
-
-//       {
-//         notes.map((note) => (
-//           <div key={note._id}>
-//             <h3>{note.title}</h3>
-//             <p>{note.content}</p>
-
-//             <button onClick={() => deleteNote(note._id)}>
-//               Delete
-//             </button>
-
-//             <hr />
-//           </div>
-//         ))
-//       }
-
-//     </div>
-//   );
-// }
-
-// export default App;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import { useEffect, useState } from "react";
-// import axios from "axios";
-// import "./App.css";
-
-// function App() {
-//   const [notes, setNotes] = useState([]);
-//   const [title, setTitle] = useState("");
-//   const [content, setContent] = useState("");
-//   const [editingId, setEditingId] = useState(null);
-//   const [loading, setLoading] = useState(false);
-//   const [error, setError] = useState("");
-
-//   const API = "http://localhost:5000/notes";
-
-//   const fetchNotes = async () => {
-//     try {
-//       setLoading(true);
-//       const res = await axios.get(API);
-//       setNotes(res.data);
-//       setError("");
-//     } catch (err) {
-//       setError("Failed to fetch notes");
-//       console.error(err);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   useEffect(() => {
-//     fetchNotes();
-//   }, []);
-
-//   const addNote = async () => {
-//     if (!title.trim() || !content.trim()) {
-//       setError("Title and content are required!");
-//       return;
-//     }
-
-//     try {
-//       await axios.post(API, { title, content });
-//       setTitle("");
-//       setContent("");
-//       setError("");
-//       fetchNotes();
-//     } catch (err) {
-//       setError("Failed to add note");
-//     }
-//   };
-
-//   const updateNote = async () => {
-//     if (!title.trim() || !content.trim()) {
-//       setError("Title and content are required!");
-//       return;
-//     }
-
-//     try {
-//       await axios.put(`${API}/${editingId}`, { title, content });
-//       setTitle("");
-//       setContent("");
-//       setEditingId(null);
-//       setError("");
-//       fetchNotes();
-//     } catch (err) {
-//       setError("Failed to update note");
-//     }
-//   };
-
-//   const deleteNote = async (id) => {
-//     if (window.confirm("Are you sure you want to delete this note?")) {
-//       try {
-//         await axios.delete(`${API}/${id}`);
-//         fetchNotes();
-//       } catch (err) {
-//         setError("Failed to delete note");
-//       }
-//     }
-//   };
-
-//   const startEditing = (note) => {
-//     setEditingId(note._id);
-//     setTitle(note.title);
-//     setContent(note.content);
-//     window.scrollTo({ top: 0, behavior: "smooth" });
-//   };
-
-//   const cancelEditing = () => {
-//     setEditingId(null);
-//     setTitle("");
-//     setContent("");
-//     setError("");
-//   };
-
-//   return (
-//     <div className="app-container">
-//       <div className="header">
-//         <h1>📝 Notes App</h1>
-//         <p>Create, Read, Update, and Delete your notes</p>
-//       </div>
-
-//       {error && <div className="error-message">{error}</div>}
-
-//       <div className="form-container">
-//         <h2>{editingId ? "✏️ Edit Note" : "✨ Create New Note"}</h2>
-        
-//         <input
-//           type="text"
-//           placeholder="Note Title"
-//           value={title}
-//           onChange={(e) => setTitle(e.target.value)}
-//           className="title-input"
-//         />
-
-//         <textarea
-//           placeholder="Write your note content here..."
-//           value={content}
-//           onChange={(e) => setContent(e.target.value)}
-//           className="content-input"
-//           rows="5"
-//         />
-
-//         <div className="button-group">
-//           {editingId ? (
-//             <>
-//               <button onClick={updateNote} className="btn btn-update">
-//                 Update Note
-//               </button>
-//               <button onClick={cancelEditing} className="btn btn-cancel">
-//                 Cancel
-//               </button>
-//             </>
-//           ) : (
-//             <button onClick={addNote} className="btn btn-create">
-//               Add Note
-//             </button>
-//           )}
-//         </div>
-//       </div>
-
-//       <div className="notes-container">
-//         <h2>Your Notes ({notes.length})</h2>
-        
-//         {loading && <div className="loading">Loading notes...</div>}
-
-//         {!loading && notes.length === 0 && (
-//           <div className="empty-state">
-//             <p>No notes yet! Create your first note above ✨</p>
-//           </div>
-//         )}
-
-//         <div className="notes-grid">
-//           {notes.map((note) => (
-//             <div key={note._id} className="note-card">
-//               <div className="note-header">
-//                 <h3>{note.title}</h3>
-//                 <div className="note-actions">
-//                   <button
-//                     onClick={() => startEditing(note)}
-//                     className="icon-btn edit-btn"
-//                     title="Edit note"
-//                   >
-//                     ✏️
-//                   </button>
-//                   <button
-//                     onClick={() => deleteNote(note._id)}
-//                     className="icon-btn delete-btn"
-//                     title="Delete note"
-//                   >
-//                     🗑️
-//                   </button>
-//                 </div>
-//               </div>
-//               <div className="note-content">
-//                 <p>{note.content}</p>
-//               </div>
-//               <div className="note-footer">
-//                 <small>ID: {note._id.slice(-6)}</small>
-//               </div>
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default App;
-
-
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
@@ -293,7 +11,7 @@ function App() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const API = "http://localhost:5000/notes";
+  const API = "https://notes-backend-oz2w.onrender.com/notes";
 
   const fetchNotes = async () => {
     try {
@@ -325,7 +43,7 @@ function App() {
 
   const addNote = async () => {
     if (!title.trim() || !content.trim()) {
-      setError("✨ Title and content are required!");
+      setError("Title and content are required!");
       return;
     }
 
@@ -333,17 +51,17 @@ function App() {
       await axios.post(API, { title, content });
       setTitle("");
       setContent("");
-      setSuccess("✅ Note created successfully!");
+      setSuccess("Note created successfully!");
       setError("");
       fetchNotes();
     } catch (err) {
-      setError("❌ Failed to add note");
+      setError("Failed to add note");
     }
   };
 
   const updateNote = async () => {
     if (!title.trim() || !content.trim()) {
-      setError("✨ Title and content are required!");
+      setError("Title and content are required!");
       return;
     }
 
@@ -352,22 +70,22 @@ function App() {
       setTitle("");
       setContent("");
       setEditingId(null);
-      setSuccess("✏️ Note updated successfully!");
+      setSuccess("Note updated successfully!");
       setError("");
       fetchNotes();
     } catch (err) {
-      setError("❌ Failed to update note");
+      setError("Failed to update note");
     }
   };
 
   const deleteNote = async (id) => {
-    if (window.confirm("🗑️ Are you sure you want to delete this note?")) {
+    if (window.confirm("Are you sure you want to delete this note?")) {
       try {
         await axios.delete(`${API}/${id}`);
-        setSuccess("🗑️ Note deleted successfully!");
+        setSuccess("Note deleted successfully!");
         fetchNotes();
       } catch (err) {
-        setError("❌ Failed to delete note");
+        setError("Failed to delete note");
       }
     }
   };
@@ -403,7 +121,7 @@ function App() {
   return (
     <div className="app-container">
       <div className="header">
-        <h1>📝 Notes App</h1>
+        <h1>Notes App</h1>
         <p>Create, Read, Update, and Delete your notes</p>
       </div>
 
@@ -412,19 +130,19 @@ function App() {
 
       <div className="form-container">
         <h2>
-          {editingId ? "✏️ Edit Note" : "✨ Create New Note"}
+          {editingId ? "Edit Note" : "Create New Note"}
         </h2>
         
         <input
           type="text"
-          placeholder="📌 Enter note title..."
+          placeholder="Enter note title..."
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           className="title-input"
         />
 
         <textarea
-          placeholder="✍️ Write your amazing content here..."
+          placeholder="Write your amazing content here..."
           value={content}
           onChange={(e) => setContent(e.target.value)}
           className="content-input"
@@ -435,15 +153,15 @@ function App() {
           {editingId ? (
             <>
               <button onClick={updateNote} className="btn btn-update">
-                ✏️ Update Note
+                Update Note
               </button>
               <button onClick={cancelEditing} className="btn btn-cancel">
-                ❌ Cancel
+                Cancel
               </button>
             </>
           ) : (
             <button onClick={addNote} className="btn btn-create">
-              ✨ Create Note
+              Create Note
             </button>
           )}
         </div>
@@ -451,7 +169,7 @@ function App() {
 
       <div className="notes-container">
         <div className="notes-header">
-          <h2>📚 Your Notes Collection</h2>
+          <h2>Your Notes Collection</h2>
           <div className="note-count">{notes.length} {notes.length === 1 ? 'Note' : 'Notes'}</div>
         </div>
         
@@ -483,14 +201,14 @@ function App() {
                     className="icon-btn edit-btn"
                     title="Edit note"
                   >
-                    ✏️
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#bd4343"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
                   </button>
                   <button
                     onClick={() => deleteNote(note._id)}
                     className="icon-btn delete-btn"
                     title="Delete note"
                   >
-                    🗑️
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#313030"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
                   </button>
                 </div>
               </div>
